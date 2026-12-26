@@ -2,7 +2,7 @@
 endpoints:
   - name: media-pc
     group: machines
-    enabled: false                        # set to true once media-pc has joined the tailnet
+    enabled: true
     url: icmp://media-pc
     interval: 1m
     conditions:
