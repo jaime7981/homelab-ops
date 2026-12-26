@@ -2,7 +2,7 @@
 # Remote access: Plex's own relay/port forward, or over Tailscale.
 services:
   plex:
-    image: lscr.io/linuxserver/plex:latest
+    image: lscr.io/linuxserver/plex:1.43.6
     container_name: plex
     network_mode: host
     restart: unless-stopped
@@ -14,7 +14,13 @@ services:
       PLEX_CLAIM: ${PLEX_CLAIM:-}       # only for the first start: https://plex.tv/claim
     volumes:
       - /srv/plex/config:/config
-      - /mnt/media:/media:ro
+      - /srv/media:/media:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:32400/identity"]
+      interval: 1m
+      timeout: 10s
+      retries: 3
+      start_period: 2m
     # GPU transcoding (Intel/AMD): uncomment
     # devices:
     #   - /dev/dri:/dev/dri
